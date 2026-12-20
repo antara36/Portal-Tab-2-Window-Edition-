@@ -120,3 +120,22 @@ On the receiving side:
 
 - Heartbeats use `setInterval`, so a browser that heavily throttles fully hidden windows may delay disconnect detection. Side-by-side visible windows behave normally.
 - Gaps and shadows around window frames are tolerated up to 48 px (`EDGE_TOLERANCE`) when deciding whether two windows are adjacent.
+
+## Screenshot
+
+![FullScreen](screenshots/FullScreen.png)
+
+## Screen Recording
+
+https://github.com/user-attachments/assets/4e421b0b-f2ee-4ce5-adda-4f094994ae17
+
+## Live Demo
+Live site: 
+
+## Source Code
+Source Code: https://github.com/antara36/Portal-Tab-2-Window-Edition-.git
+
+## Deploying Your Own Copy
+1. Fork or clone this repository.
+2. Go to **Settings → Pages** in your GitHub repository.
+3. Under **Branch**, select `main` and `/ (root)`, then click **Save**.
