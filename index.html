@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PortalTab — Two-Window Edition</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Solid wall frame (always visible); open portals paint amber on top of it -->
+  <div class="frame" aria-hidden="true"></div>
+  <div class="portal-edge left" id="edge-left" aria-hidden="true"></div>
+  <div class="portal-edge right" id="edge-right" aria-hidden="true"></div>
+
+  <canvas id="stage" aria-label="Physics sandbox with a bouncing ball"></canvas>
+
+  <aside class="hud" id="hud" aria-live="polite">
+    <div class="hud-title"><span class="logo" aria-hidden="true"></span>PortalTab</div>
+    <dl class="hud-grid">
+      <dt>Window</dt>
+      <dd id="hud-id">—</dd>
+
+      <dt>Peer</dt>
+      <dd><span class="dot" id="hud-dot"></span><span id="hud-status">Searching…</span></dd>
+
+      <dt>Edges</dt>
+      <dd id="hud-portals">Solid · Solid</dd>
+
+      <dt>Ball</dt>
+      <dd id="hud-ball">—</dd>
+    </dl>
+    <button id="btn-spawn" type="button">Reset / Spawn Ball</button>
+    <p class="hint">Grab the ball and flick it toward the other window. <kbd>Space</kbd> also respawns.</p>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>

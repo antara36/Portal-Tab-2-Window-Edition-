@@ -1,0 +1,240 @@
+/* PortalTab — warm paper palette: cream, espresso, terracotta, with an amber portal glow.
+   No blues, no greys, nothing neon. */
+
+:root {
+  --paper: #f4ead8;
+  --paper-deep: #ecdfc6;
+  --card: #fbf5e8;
+  --ink: #3a2a22;
+  --ink-soft: #7d6657;
+  --wall: #b89c80;
+  --line: #dac7a8;
+  --terracotta: #c4563a;
+  --terracotta-deep: #a8432b;
+  --amber: #e0a23a;
+  --amber-soft: rgba(224, 162, 58, 0.5);
+  --sage: #7f9c6c;
+
+  --glow-w: 64px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: ui-rounded, "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  /* soft dotted paper texture */
+  background-image: radial-gradient(circle, rgba(184, 156, 128, 0.35) 1px, transparent 1.5px);
+  background-size: 28px 28px;
+  background-color: var(--paper);
+}
+
+/* ---------- stage ---------- */
+
+#stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  z-index: 2;
+  touch-action: none;
+  cursor: default;
+}
+
+#stage.over-ball {
+  cursor: grab;
+}
+
+#stage.grabbing {
+  cursor: grabbing;
+}
+
+/* ---------- walls & portals ---------- */
+
+.frame {
+  position: fixed;
+  inset: 0;
+  border: 4px solid var(--wall);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.portal-edge {
+  position: fixed;
+  top: 0;
+  height: 0;
+  width: var(--glow-w);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 0.35s ease;
+}
+
+.portal-edge.left {
+  left: 0;
+  background: linear-gradient(to right, var(--amber-soft), rgba(224, 162, 58, 0));
+  border-left: 4px solid var(--amber);
+}
+
+.portal-edge.right {
+  right: 0;
+  background: linear-gradient(to left, var(--amber-soft), rgba(224, 162, 58, 0));
+  border-right: 4px solid var(--amber);
+}
+
+.portal-edge.is-open {
+  opacity: 1;
+  animation: portal-pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes portal-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 18px 2px rgba(224, 162, 58, 0.28);
+  }
+  50% {
+    box-shadow: 0 0 34px 8px rgba(224, 162, 58, 0.5);
+  }
+}
+
+/* ---------- HUD ---------- */
+
+.hud {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  width: min(280px, calc(100vw - 2 * (var(--glow-w) + 8px)));
+  min-width: 210px;
+  padding: 12px 14px 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(58, 42, 34, 0.12);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.hud-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+
+.logo {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #eaa07d, var(--terracotta) 60%, var(--terracotta-deep));
+  box-shadow: 0 0 0 3px rgba(224, 162, 58, 0.45);
+}
+
+.hud-grid {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  row-gap: 4px;
+  margin: 0 0 10px;
+}
+
+.hud-grid dt {
+  color: var(--ink-soft);
+}
+
+.hud-grid dd {
+  margin: 0;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--amber);
+  transition: background 0.3s ease;
+}
+
+.dot.on {
+  background: var(--sage);
+}
+
+#btn-spawn {
+  width: 100%;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--terracotta);
+  color: #fff6e8;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+#btn-spawn:hover {
+  background: var(--terracotta-deep);
+}
+
+#btn-spawn:active {
+  transform: translateY(1px);
+}
+
+#btn-spawn:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 2px;
+}
+
+.hint {
+  margin: 9px 0 0;
+  color: var(--ink-soft);
+  font-size: 11.5px;
+}
+
+kbd {
+  padding: 0 5px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--paper);
+  font-family: inherit;
+  font-size: 11px;
+}
+
+@media (max-width: 480px) {
+  .hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-edge.is-open {
+    animation: none;
+    box-shadow: 0 0 24px 4px rgba(224, 162, 58, 0.4);
+  }
+}
